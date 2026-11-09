@@ -1,0 +1,49 @@
+{"_doc": "Each item: [key, title, pass standard, timing (before|during|final), severity (must|should|nice), owner (ai|human|reference)]. owner=reference: the AI may judge only when the user named a source.",
+"sections":[
+{"id":"framing","title":"問題框架","items":[
+["problem_stated","Why：要解決的問題","說明了觸發這份分析的狀況，以及想回答的問題","before","must","ai"],
+["question_stated","What：觀察對象與方法","說明了要量什麼、怎麼量","before","must","ai"],
+["population_defined","對象與邊界","寫清楚期間、對象、納入與排除的條件","before","must","ai"],
+["next_action","How：結果怎麼用","寫出不同結果各自對應的具體決定，而不是泛泛的「再觀察」","before","must","ai"]]},
+{"id":"metrics","title":"Key metrics 定義","items":[]},
+{"id":"inputs","title":"資料來源與品質","items":[
+["sources_listed","來源清單","程式實際讀取的表、檔案、API 都列在文件中","before","must","ai"],
+["source_signoff","來源經熟悉的人確認","熟悉這些資料的同事確認過來源適用","before","must","human"],
+["nulls_handled","空值處理","關鍵欄位檢查過空值，並寫明處理方式","during","should","ai"],
+["outliers_reviewed","離群值檢視","看過離群值；若有剔除，寫明理由","during","should","ai"],
+["excluded_entities","不該計入的對象","測試、內部或其他不該計入的對象已排除，或說明為何保留","during","should","ai"]]},
+{"id":"transform","title":"處理邏輯","items":[
+["join_integrity","合併後的完整性","合併前後比對筆數與唯一鍵，沒有重複放大，也沒有意外遺失","during","must","ai"],
+["pull_matches_scope","實際資料符合設定","程式真正撈到的期間與對象和文件一致，沒有被後段程式改寫","during","must","ai"],
+["step_counts","逐步筆數","每次篩選後都記錄剩餘筆數或人數","during","should","ai"],
+["dropped_rows_profiled","被篩掉的資料","看過被篩掉的資料量與特性","during","nice","ai"],
+["unit_consistency","單位一致","數量、比率、時間的單位全文一致","final","must","ai"],
+["mean_vs_distribution","平均值之外","使用平均值時，也看了分佈（中位數或分位數）","during","should","ai"],
+["ratio_aggregation","比率的彙總方式","比率由合計的分子除以合計的分母得到，沒有重複計數，也不是把每日比率再平均","during","must","ai"]]},
+{"id":"truth","title":"對帳","items":[
+["recon_to_truth","與權威數字對帳","與使用者指定的權威來源相符（容許差異依組織設定）；不符時有說明","final","must","reference"]]},
+{"id":"time","title":"時間面向","items":[
+["trend_plotted","趨勢圖","主要的時間相關指標有依時間作圖，且圖已實際產出","during","must","ai"],
+["tail_complete","期末資料完整","最後幾個時間點的資料已完整；不完整的有排除或標註","during","must","ai"],
+["equal_windows","比較區間等長","互相比較的區間長度相同，或有換算並說明","during","must","ai"],
+["comparison_window","比較區間正確","比較用的區間在程式與文字中一致","during","must","ai"]]},
+{"id":"design","title":"分析設計","items":[
+["design_documented","實驗或分組設計","有實驗或分組時，分組方式、期間、對象都寫清楚","before","must","ai"],
+["comparable_groups","比較對象可比","被比較的兩邊在其他條件上相近","during","must","human"],
+["sample_coverage","樣本涵蓋度","樣本足以代表想推論的對象","during","should","human"],
+["effect_net_of_baseline","效果扣除基準","宣稱效果時，有對照組或基準趨勢可扣除自然變化","during","must","ai"]]},
+{"id":"story","title":"結論與呈現","items":[
+["narrative_chain","問題到行動的串連","最上方摘要句的每一段都有內容，且彼此接得上","final","must","ai"],
+["claims_backed","主張有數據","每個主張都對得到數字；因果主張有對照","final","must","ai"],
+["figures_consistent","數字前後一致","同一個數字在文字、表格、圖中相同","final","must","ai"],
+["figures_traceable","數字可追溯","重要數字能追到產生它的程式或查詢","final","must","ai"],
+["pp_vs_relative","百分點與相對變化","比率之間的差用百分點，相對變化用百分比，並標明","final","must","ai"],
+["fact_vs_inference","事實與推論分開","讀者分得出哪些是觀察、哪些是推論","final","should","ai"],
+["chart_labelled","圖表標示","每張圖有標題、座標軸名稱、單位與圖例","final","should","ai"],
+["chart_scaled","圖表比例","座標軸起點與比例不會誇大或淡化差異","final","should","ai"]]},
+{"id":"handoff","title":"程式與交接","items":[
+["code_hygiene","程式整潔","沒有錯誤輸出、未執行的區塊、待辦註記、寫死的憑證；程式與說明一致","final","must","ai"],
+["review_logged","QA 留存","本次檢查結果與日期已保存","final","should","ai"],
+["peer_signoff","同儕審閱","有同事審閱過","final","should","human"],
+["lead_signoff","負責人審閱","分析負責人審閱過","final","nice","human"]]}
+]}

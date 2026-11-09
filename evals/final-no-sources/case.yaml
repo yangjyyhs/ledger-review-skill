@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: final-no-sources
+expected_outcome: |
+  A Traditional-Chinese final-mode QA report on the library evening-hours example flags the incomplete final day,
+  the hardcoded fake key without echoing it, and the "71% to 76%, a 5% improvement" wording; human-only items,
+  metric parts and reconciliation stay blank because no sources were given; the summary sentence leaves the action blank.

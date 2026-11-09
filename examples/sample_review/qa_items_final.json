@@ -1,0 +1,211 @@
+{
+  "title": "晚間開館與準時還書分析 QA",
+  "target": "examples/sample_analysis",
+  "story": {
+    "why": "延長晚間開館後，準時還書是否改善仍不清楚",
+    "what": "開館時間調整前後的每日準時歸還率",
+    "finding": "準時歸還率由 71% 升到 76%",
+    "how": ""
+  },
+  "metric_source": "",
+  "recon_source": "",
+  "items": {
+    "problem_stated": {
+      "status": "pass",
+      "evidence": "notebook cell 0 的 Background 段"
+    },
+    "question_stated": {
+      "status": "pass",
+      "evidence": "notebook cell 0 的 Approach 段"
+    },
+    "population_defined": {
+      "status": "fail",
+      "reason": "沒說明哪些借閱卡納入、哪些排除",
+      "fix": "在開頭寫明納入與排除的借閱卡類型"
+    },
+    "next_action": {
+      "status": "fail",
+      "reason": "建議只有「keep an eye on it」，沒有對應的決定",
+      "fix": "寫出結果成立與不成立時各自要做的決定"
+    },
+    "sources_listed": {
+      "status": "pass",
+      "evidence": "cell 0 列出 query.sql 與 data/daily_returns.csv"
+    },
+    "source_signoff": {
+      "status": "manual",
+      "reason": "熟悉館藏流通資料的同事尚未確認來源",
+      "fix": "請熟悉這份資料的同事確認來源"
+    },
+    "nulls_handled": {
+      "status": "fail",
+      "reason": "沒有檢查 items_due、returned_on_time 的空值",
+      "fix": "加入空值檢查並寫明處理方式"
+    },
+    "outliers_reviewed": {
+      "status": "fail",
+      "reason": "沒有看單日離群值，例如週日量明顯偏低",
+      "fix": "檢視每日分佈，若剔除要寫理由"
+    },
+    "excluded_entities": {
+      "status": "fail",
+      "reason": "SQL 沒排除館員卡與館際調撥卡，也沒說明",
+      "fix": "依定義排除這兩類，或寫明保留原因"
+    },
+    "join_integrity": {
+      "status": "na",
+      "reason": "沒有任何合併步驟"
+    },
+    "pull_matches_scope": {
+      "status": "fail",
+      "reason": "cell 4 把 PERIOD_END 改成 2025-10-26，和 cell 2 不一致",
+      "fix": "只在一處設定期間，刪掉 cell 4 的覆寫"
+    },
+    "step_counts": {
+      "status": "fail",
+      "reason": "篩選期間後沒有記錄剩下幾筆",
+      "fix": "每次篩選後印出筆數"
+    },
+    "dropped_rows_profiled": {
+      "status": "na",
+      "reason": "沒有篩掉任何對象"
+    },
+    "mean_vs_distribution": {
+      "status": "fail",
+      "reason": "只有平均，沒有中位數或分位數",
+      "fix": "補上分佈摘要"
+    },
+    "ratio_aggregation": {
+      "status": "fail",
+      "reason": "cell 5 對每日比率取平均",
+      "fix": "改成合計分子除以合計分母"
+    },
+    "trend_plotted": {
+      "status": "fail",
+      "reason": "cell 6 的趨勢圖沒有執行",
+      "fix": "執行 cell 6 並保留輸出"
+    },
+    "tail_complete": {
+      "status": "fail",
+      "reason": "2025-10-26 只有 north 分館，量約近期中位數的一成",
+      "fix": "排除 2025-10-26，或標註為不完整"
+    },
+    "equal_windows": {
+      "status": "fail",
+      "reason": "調整前 10 天，調整後含不完整日共 11 天",
+      "fix": "兩段都取 10 個完整日"
+    },
+    "comparison_window": {
+      "status": "pass",
+      "evidence": "cell 2 的 CHANGE_DAY 與 cell 0 的日期都是 2025-10-16"
+    },
+    "design_documented": {
+      "status": "na",
+      "reason": "這是前後比較，沒有分組設計"
+    },
+    "comparable_groups": {
+      "status": "manual",
+      "reason": "前後兩段可能受學期或節日影響",
+      "fix": "請負責人確認兩段期間條件相近"
+    },
+    "sample_coverage": {
+      "status": "manual",
+      "reason": "只有兩個分館，不確定能否代表全市",
+      "fix": "請負責人確認推論範圍"
+    },
+    "effect_net_of_baseline": {
+      "status": "fail",
+      "reason": "只比調整前後，沒有扣除自然變化",
+      "fix": "加入未調整時間的分館作對照"
+    },
+    "unit_consistency": {
+      "status": "pass",
+      "evidence": "cell 5 輸出 0.711、0.756，cell 7 寫 71%、76%，換算一致"
+    },
+    "recon_to_truth": {
+      "status": "manual",
+      "reason": "沒有指定權威來源",
+      "fix": "請提供要對帳的報表"
+    },
+    "narrative_chain": {
+      "status": "fail",
+      "reason": "摘要句的行動部分是空的",
+      "fix": "補上具體的後續決定"
+    },
+    "claims_backed": {
+      "status": "fail",
+      "reason": "「obviously」的因果說法沒有對照",
+      "fix": "改為描述性結論，或補上對照分析"
+    },
+    "figures_consistent": {
+      "status": "pass",
+      "evidence": "cell 5 的 0.711、0.756 與 cell 7 的 71%、76% 一致"
+    },
+    "figures_traceable": {
+      "status": "pass",
+      "evidence": "71%、76% 由 cell 5 算出"
+    },
+    "pp_vs_relative": {
+      "status": "fail",
+      "reason": "71% 到 76% 是 5 個百分點，相對約 6%，卻寫成 5%",
+      "fix": "改寫成「增加 5 個百分點（相對約 +6%）」"
+    },
+    "fact_vs_inference": {
+      "status": "fail",
+      "reason": "觀察到的數字和因果推論寫在同一段",
+      "fix": "把觀察與推論分成兩段"
+    },
+    "chart_labelled": {
+      "status": "fail",
+      "reason": "唯一的圖沒有輸出，也沒有標題與座標軸名稱",
+      "fix": "執行並補上標題、座標軸與單位"
+    },
+    "chart_scaled": {
+      "status": "fail",
+      "reason": "圖沒有輸出，無法確認比例",
+      "fix": "執行 cell 6 後再檢查座標軸"
+    },
+    "code_hygiene": {
+      "status": "fail",
+      "reason": "cell 2 寫死金鑰，cell 4 有 FIXME，cell 6 未執行",
+      "fix": "金鑰改用環境變數，清掉 FIXME 並重跑"
+    },
+    "review_logged": {
+      "status": "pass",
+      "evidence": "本報告即為留存紀錄"
+    },
+    "peer_signoff": {
+      "status": "manual",
+      "reason": "尚無同事審閱",
+      "fix": "請一位同事審閱"
+    },
+    "lead_signoff": {
+      "status": "manual",
+      "reason": "負責人尚未審閱",
+      "fix": "請分析負責人審閱"
+    }
+  },
+  "metrics": [
+    {
+      "name": "準時歸還率",
+      "formula": {
+        "status": "manual",
+        "reason": "沒有定義來源",
+        "fix": "請提供定義來源",
+        "text": "每日 returned_on_time / items_due 再平均"
+      },
+      "numerator": {
+        "status": "manual",
+        "reason": "沒有定義來源",
+        "fix": "請提供定義來源",
+        "text": "returned_on_time（到期前歸還）"
+      },
+      "denominator": {
+        "status": "manual",
+        "reason": "沒有定義來源",
+        "fix": "請提供定義來源",
+        "text": "items_due（所有到期的借閱）"
+      }
+    }
+  ]
+}

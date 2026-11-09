@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: during-with-definitions
+expected_outcome: |
+  A Traditional-Chinese during-mode QA report on the library evening-hours example checks only before/during items,
+  judges the on-time return rate's formula, numerator and denominator separately against the named definition file,
+  flags that cell 4 rewrites PERIOD_END, and fails the effect-net-of-baseline item because only before/after is compared.
